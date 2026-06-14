@@ -41,19 +41,24 @@ const PAINT_SHADER = `
   uniform sampler2D u_previousMask;
   uniform vec2 u_mousePos;
   uniform float u_brushRadius;
-  uniform float u_painting;
+  uniform float u_hover;
   uniform float u_fadeSpeed;
   uniform float u_canvasAspect;
 
+  float edgeNoise(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
   void main() {
-    float previous = texture2D(u_previousMask, v_uv).r;
+    float previous = max(texture2D(u_previousMask, v_uv).r - u_fadeSpeed, 0.0);
     vec2 delta = v_uv - u_mousePos;
     delta.y /= max(u_canvasAspect, 0.0001);
 
-    float dist = length(delta);
-    float brush = smoothstep(u_brushRadius, u_brushRadius * 0.3, dist) * u_painting;
-    float faded = max(previous - (u_fadeSpeed * (1.0 - u_painting)), 0.0);
-    float mask = max(faded, brush);
+    vec2 oval = vec2(delta.x / (u_brushRadius * 0.78), delta.y / (u_brushRadius * 1.18));
+    float dist = length(oval);
+    float grain = edgeNoise(floor(v_uv * 44.0)) * 0.16;
+    float brush = smoothstep(1.05 + grain, 0.36, dist) * u_hover;
+    float mask = max(previous, brush);
 
     gl_FragColor = vec4(mask, mask, mask, 1.0);
   }
@@ -264,7 +269,6 @@ export function ImageReveal({
 
     let cancelled = false;
     let rafId = 0;
-    let idleStart = performance.now();
     let canvasWidth = 1;
     let canvasHeight = 1;
     let maskTargets: [FramebufferTarget, FramebufferTarget] | null = null;
@@ -273,9 +277,7 @@ export function ImageReveal({
     const pointer = {
       x: -10,
       y: -10,
-      painting: 0,
-      lastInteraction: performance.now(),
-      hasUserInteracted: false,
+      hover: 0,
     };
 
     const paintProgram = createProgram(gl, VERTEX_SHADER, PAINT_SHADER);
@@ -305,7 +307,7 @@ export function ImageReveal({
       previousMask: gl.getUniformLocation(paintProgram, "u_previousMask"),
       mousePos: gl.getUniformLocation(paintProgram, "u_mousePos"),
       brushRadius: gl.getUniformLocation(paintProgram, "u_brushRadius"),
-      painting: gl.getUniformLocation(paintProgram, "u_painting"),
+      hover: gl.getUniformLocation(paintProgram, "u_hover"),
       fadeSpeed: gl.getUniformLocation(paintProgram, "u_fadeSpeed"),
       canvasAspect: gl.getUniformLocation(paintProgram, "u_canvasAspect"),
     };
@@ -363,16 +365,11 @@ export function ImageReveal({
 
       pointer.x = (event.clientX - rect.left) / Math.max(rect.width, 1);
       pointer.y = 1 - (event.clientY - rect.top) / Math.max(rect.height, 1);
-      pointer.painting = 1;
-      pointer.lastInteraction = performance.now();
-      pointer.hasUserInteracted = true;
-      idleStart = pointer.lastInteraction;
+      pointer.hover = 1;
     };
 
     const stopPainting = () => {
-      pointer.painting = 0;
-      pointer.lastInteraction = performance.now();
-      idleStart = pointer.lastInteraction;
+      pointer.hover = 0;
     };
 
     const resizeObserver = new ResizeObserver(resizeCanvas);
@@ -401,27 +398,8 @@ export function ImageReveal({
         const baseAspect = baseTexture.width / Math.max(baseTexture.height, 1);
         const revealAspect = revealTexture.width / Math.max(revealTexture.height, 1);
 
-        const render = (now: number) => {
+        const render = () => {
           if (cancelled || !maskTargets) return;
-
-          const idleFor = now - pointer.lastInteraction;
-          let paintX = pointer.x;
-          let paintY = pointer.y;
-          let painting = pointer.painting;
-
-          if (pointer.painting === 0 && idleFor > 2000) {
-            const cycleDuration = 4600;
-            const strokeDuration = 1700;
-            const cycleTime = (now - idleStart - 2000) % cycleDuration;
-
-            if (cycleTime < strokeDuration) {
-              const t = cycleTime / strokeDuration;
-
-              paintX = 0.12 + t * 0.76;
-              paintY = 0.5 + Math.sin(t * Math.PI * 4.0) * 0.18;
-              painting = 1;
-            }
-          }
 
           const target = maskTargets[currentTarget];
           const previous = maskTargets[1 - currentTarget];
@@ -434,9 +412,9 @@ export function ImageReveal({
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, previous.texture);
           gl.uniform1i(paintUniforms.previousMask, 0);
-          gl.uniform2f(paintUniforms.mousePos, paintX, paintY);
+          gl.uniform2f(paintUniforms.mousePos, pointer.x, pointer.y);
           gl.uniform1f(paintUniforms.brushRadius, brushSize);
-          gl.uniform1f(paintUniforms.painting, painting);
+          gl.uniform1f(paintUniforms.hover, pointer.hover);
           gl.uniform1f(paintUniforms.fadeSpeed, fadeSpeed);
           gl.uniform1f(paintUniforms.canvasAspect, canvasAspect);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
