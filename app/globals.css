@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f4efe2;
+  --color-parchment-dark: #ebdcb9;
+  --color-charcoal: #16110d;
+  --color-charcoal-light: #2c1e15;
+  --color-charcoal-medium: #221913;
+  --color-accent-teal: #2d6a4f;
+  --color-accent-teal-light: #40916c;
+  --color-accent-orange: #ea580c;
+  --color-accent-gold: #c6893f;
+  --color-sand: #ebdcb9;
+  
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-serif: var(--font-bricolage), sans-serif;
+}
+
+:root {
+  --background: #16110d;
+  --foreground: #ffffff;
+}
+
+body {
+  background-color: var(--color-charcoal);
+  color: #ffffff;
+  font-family: var(--font-sans), Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hero-heading {
+  font-family: var(--font-bricolage), sans-serif;
+}
+
+/* Custom scrollbar for RPG fantasy vibe */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16110d;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c6893f;
+  border: 2px solid #16110d;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* Keyframe animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  20% { transform: scale(1.1) rotate(1deg); }
+  40% { transform: scale(0.95) rotate(-2deg); }
+  60% { transform: scale(1.05) rotate(2deg); }
+  80% { transform: scale(0.9) rotate(-1deg); }
+}
+
+@keyframes float-boat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes chat-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.animate-flicker {
+  animation: flicker 0.15s infinite ease-in-out;
+}
+
+.animate-float-boat {
+  animation: float-boat 3s infinite ease-in-out;
+}
+
+@keyframes firefly {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-15px);
+  }
+  80% {
+    opacity: 0.8;
+    transform: translateY(-5px);
+  }
+}
+
+.hero-firefly {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 184, 0, 0.78);
+  box-shadow: 0 0 6px #ffb800;
+  animation: firefly 4s ease-in-out infinite;
+}
+
+.firefly-d0 { animation-delay: 0s; }
+.firefly-d1 { animation-delay: 0.8s; }
+.firefly-d2 { animation-delay: 1.2s; }
+.firefly-d3 { animation-delay: 1.8s; }
+.firefly-d4 { animation-delay: 2.4s; }
+.firefly-d5 { animation-delay: 3s; }
+.firefly-d6 { animation-delay: 3.5s; }
+
+.jungle-landscape-container {
+  height: 58%;
+}
+
+@media (min-width: 1024px) {
+  .jungle-landscape-container {
+    height: 66%;
+  }
+}
+
+@media (min-width: 1536px) {
+  .jungle-landscape-container {
+    height: 72%;
+  }
+}
+
+@keyframes campfire-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  25%       { transform: scaleY(1.06) scaleX(0.95); opacity: 0.9; }
+  50%       { transform: scaleY(0.92) scaleX(1.04); opacity: 1; }
+  75%       { transform: scaleY(1.04) scaleX(0.97); opacity: 0.85; }
+}
+
+@keyframes campfire-glow-pulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scaleX(1.08);
+  }
+}
+
+.campfire-glow {
+  animation: campfire-glow-pulse 2.2s ease-in-out infinite;
+  transform-origin: 720px 420px;
+}
+
+.campfire-flame-1 {
+  animation: campfire-flicker 1.8s ease-in-out infinite;
+  transform-origin: 720px 444px;
+}
+
+.campfire-flame-2 {
+  animation: campfire-flicker 1.5s ease-in-out infinite;
+  animation-delay: 0.15s;
+  transform-origin: 720px 442px;
+}
+
+.campfire-flame-3 {
+  animation: campfire-flicker 1.3s ease-in-out infinite;
+  animation-delay: 0.3s;
+  transform-origin: 720px 440px;
+}
+
+.campfire-flame-4 {
+  animation: campfire-flicker 1.1s ease-in-out infinite;
+  animation-delay: 0.1s;
+  transform-origin: 720px 439px;
+}
+
+@keyframes vine-sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(4px) rotate(1deg); }
+}
+
+.animate-vine-sway {
+  animation: vine-sway 8s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+.animate-vine-sway-reverse {
+  animation: vine-sway 8s ease-in-out infinite reverse;
+  transform-origin: center top;
+}
+
+.side-flame-1 {
+  animation: campfire-flicker 1.5s ease-in-out infinite;
+  transform-origin: 50px 70px;
+}
+
+.side-flame-2 {
+  animation: campfire-flicker 1.15s ease-in-out infinite;
+  animation-delay: 0.12s;
+  transform-origin: 50px 65px;
+}
+
+.side-flame-3 {
+  animation: campfire-flicker 0.9s ease-in-out infinite;
+  animation-delay: 0.22s;
+  transform-origin: 50px 61px;
+}
+
+.forest-eye {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.forest-eye span {
+  display: block;
+  border-radius: 9999px;
+}
+
+.forest-eye-zone:hover .forest-eye,
+.forest-eye-zone:focus-within .forest-eye {
+  opacity: 1;
+}
+
+.flame-1 {
+  animation: campfire-flicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.flame-2 {
+  animation: campfire-flicker 1.3s ease-in-out infinite;
+  animation-delay: 0.2s;
+  transform-origin: bottom center;
+}
+.flame-3 {
+  animation: campfire-flicker 0.9s ease-in-out infinite;
+  animation-delay: 0.4s;
+  transform-origin: bottom center;
+}
