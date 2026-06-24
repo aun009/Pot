@@ -225,11 +225,10 @@ export default function Home() {
 
       {/* Floating Header Navigation */}
       <header
-        className={`fixed top-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-black/10 bg-white/90 px-8 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 md:px-10 ${
-          hasScrolled
-            ? "translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-4 opacity-0"
-        }`}
+        className={`fixed top-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-black/10 bg-white/90 px-8 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 md:px-10 ${hasScrolled
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-4 opacity-0"
+          }`}
       >
         <nav className="flex gap-7 text-sm font-semibold tracking-wide text-stone-800 md:gap-8">
           <a href="#about" onClick={() => playBeep(400)} className="hover:text-[#c9a0a0] transition-colors">About</a>
@@ -449,7 +448,7 @@ export default function Home() {
           <svg className="h-full w-full animate-vine-sway" viewBox="0 0 180 1000" fill="none" stroke="#2D5016" strokeWidth="2.5">
             <path d="M96,-20 C72,120 134,190 90,328 C48,462 111,560 82,704 C61,812 84,900 54,1020" />
             <path d="M36,80 C82,154 97,236 71,326 C51,398 23,472 60,576 C87,651 75,760 35,890" />
-            
+
             {/* Left Vine 1 Leaves */}
             <ellipse cx="85" cy="50" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-20 85 50)" />
             <ellipse cx="105" cy="150" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(25 105 150)" />
@@ -479,7 +478,7 @@ export default function Home() {
           <svg className="h-full w-full animate-vine-sway-reverse" viewBox="0 0 180 1000" fill="none" stroke="#1A3A0A" strokeWidth="2.5">
             <path d="M84,-20 C108,120 46,190 90,328 C132,462 69,560 98,704 C119,812 96,900 126,1020" />
             <path d="M144,80 C98,154 83,236 109,326 C129,398 157,472 120,576 C93,651 105,760 145,890" />
-            
+
             {/* Right Vine 1 Leaves */}
             <ellipse cx="95" cy="50" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(20 95 50)" />
             <ellipse cx="75" cy="150" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-25 75 150)" />
@@ -689,9 +688,8 @@ export default function Home() {
                         }}
                       >
                         <span
-                          className={`font-black uppercase tracking-wider select-none leading-none ${
-                            ach.level.length > 3 ? "text-[8px] sm:text-[9px]" : "text-[11px] sm:text-xs"
-                          }`}
+                          className={`font-black uppercase tracking-wider select-none leading-none ${ach.level.length > 3 ? "text-[8px] sm:text-[9px]" : "text-[11px] sm:text-xs"
+                            }`}
                           style={{
                             color: `rgb(${ach.color})`,
                           }}
