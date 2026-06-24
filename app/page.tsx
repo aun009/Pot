@@ -150,7 +150,7 @@ export default function Home() {
         title: selectedSideQuest.title,
         paragraphs: [selectedSideQuest.desc],
         tech: selectedSideQuest.tech.split(",").map((item) => item.trim()),
-        liveUrl: undefined,
+        liveUrl: "liveurl" in selectedSideQuest && selectedSideQuest.liveurl ? selectedSideQuest.liveurl : undefined,
         demoUrl: undefined,
       }
       : null;
@@ -382,20 +382,18 @@ export default function Home() {
             <ellipse cx="1350" cy="421" rx="56" ry="28" fill="#091408" />
             <ellipse cx="1410" cy="417" rx="60" ry="25" fill="#091408" />
             <ellipse cx="1460" cy="420" rx="65" ry="27" fill="#091408" />
-            <ellipse cx="720" cy="442" rx="160" ry="24" fill="#FF8236" opacity="0.12" />
-            <ellipse cx="720" cy="442" rx="96" ry="14" fill="#FFB800" opacity="0.18" />
+            <ellipse cx="720" cy="442" rx="120" ry="18" fill="#FF8236" opacity="0.08" />
+            <ellipse cx="720" cy="442" rx="70" ry="10" fill="#FF8236" opacity="0.14" />
             <line x1="672" y1="440" x2="768" y2="432" stroke="#5C3D1E" strokeWidth="9" strokeLinecap="round" />
             <line x1="668" y1="431" x2="772" y2="440" stroke="#5C3D1E" strokeWidth="9" strokeLinecap="round" />
             <line x1="690" y1="444" x2="750" y2="444" stroke="#4A3018" strokeWidth="8" strokeLinecap="round" />
             <circle cx="672" cy="440" r="5" fill="#4A3018" />
             <circle cx="768" cy="432" r="5" fill="#4A3018" />
-            <circle cx="668" cy="431" r="4.5" fill="#4A3018" />
-            <circle cx="772" cy="440" r="4.5" fill="#4A3018" />
-            <ellipse className="campfire-glow" cx="720" cy="416" rx="46" ry="12" fill="#FF8236" opacity="0.22" />
-            <path className="campfire-flame-1" d="M720,382 C733,398 756,416 752,434 C749,443 736,449 720,449 C704,449 691,443 688,434 C684,416 707,398 720,382Z" fill="#FF8236" />
-            <path className="campfire-flame-2" d="M720,394 C730,406 747,421 744,434 C742,441 732,446 720,446 C708,446 698,441 696,434 C693,421 710,406 720,394Z" fill="#FFB800" />
-            <path className="campfire-flame-3" d="M720,405 C727,413 738,424 736,434 C735,440 728,443 720,443 C712,443 705,440 704,434 C702,424 713,413 720,405Z" fill="#FFD966" />
-            <path className="campfire-flame-4" d="M720,415 C725,421 731,428 730,434 C729,438 725,441 720,441 C715,441 711,438 710,434 C709,428 715,421 720,415Z" fill="#FFF0D0" />
+            <ellipse className="campfire-glow" cx="720" cy="420" rx="30" ry="8" fill="#FF8236" opacity="0.15" />
+            <path className="campfire-flame-1" d="M720,394 C730,406 750,420 747,434 C744,440 734,444 720,444 C706,444 696,440 693,434 C690,420 710,406 720,394Z" fill="#FF8236" />
+            <path className="campfire-flame-2" d="M720,402 C728,411 743,423 740,434 C738,439 730,442 720,442 C710,442 702,439 700,434 C697,423 712,411 720,402Z" fill="#FFB800" />
+            <path className="campfire-flame-3" d="M720,410 C726,416 736,425 734,434 C733,438 727,440 720,440 C713,440 707,438 706,434 C704,425 714,416 720,410Z" fill="#FFD966" />
+            <path className="campfire-flame-4" d="M720,418 C724,423 730,428 729,434 C728,437 725,439 720,439 C715,439 712,437 711,434 C710,428 716,423 720,418Z" fill="#FFF0D0" />
             <ellipse cx="685" cy="442" rx="6" ry="3.5" fill="#2D2D2D" opacity="0.4" />
             <ellipse cx="755" cy="441" rx="5" ry="3" fill="#2D2D2D" opacity="0.35" />
             <ellipse cx="695" cy="446" rx="4" ry="2.5" fill="#2D2D2D" opacity="0.3" />
@@ -448,30 +446,62 @@ export default function Home() {
 
         {/* Climbing leafy vine SVGs on sides */}
         <div className="absolute top-0 bottom-0 left-[7%] w-56 pointer-events-none opacity-75 z-10 hidden lg:block">
-          <svg className="h-full w-full animate-vine-sway" viewBox="0 0 180 1000" fill="none" stroke="#2f7d24" strokeWidth="2">
+          <svg className="h-full w-full animate-vine-sway" viewBox="0 0 180 1000" fill="none" stroke="#2D5016" strokeWidth="2.5">
             <path d="M96,-20 C72,120 134,190 90,328 C48,462 111,560 82,704 C61,812 84,900 54,1020" />
             <path d="M36,80 C82,154 97,236 71,326 C51,398 23,472 60,576 C87,651 75,760 35,890" />
-            <path d="M62,202 C34,182 20,178 8,188 C22,204 42,211 62,202Z" fill="#275f1f" stroke="none" />
-            <path d="M104,254 C132,235 151,236 164,250 C145,265 122,267 104,254Z" fill="#2c6f22" stroke="none" />
-            <path d="M74,394 C43,382 25,388 14,405 C35,416 58,414 74,394Z" fill="#2d7a24" stroke="none" />
-            <path d="M91,486 C119,469 140,472 154,488 C135,504 111,503 91,486Z" fill="#286820" stroke="none" />
-            <path d="M56,646 C31,625 13,622 0,634 C16,653 37,661 56,646Z" fill="#2d7a24" stroke="none" />
-            <path d="M86,742 C113,720 134,719 151,734 C134,753 108,759 86,742Z" fill="#286820" stroke="none" />
-            <path d="M42,858 C21,837 4,831 -12,840 C0,860 20,872 42,858Z" fill="#2f7d24" stroke="none" />
+            
+            {/* Left Vine 1 Leaves */}
+            <ellipse cx="85" cy="50" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-20 85 50)" />
+            <ellipse cx="105" cy="150" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(25 105 150)" />
+            <ellipse cx="100" cy="260" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-15 100 260)" />
+            <ellipse cx="80" cy="380" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(30 80 380)" />
+            <ellipse cx="80" cy="500" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-20 80 500)" />
+            <ellipse cx="95" cy="620" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(25 95 620)" />
+            <ellipse cx="75" cy="740" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-15 75 740)" />
+            <ellipse cx="70" cy="860" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(30 70 860)" />
+            <ellipse cx="60" cy="960" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-25 60 960)" />
+
+            {/* Left Vine 2 Leaves */}
+            <ellipse cx="55" cy="110" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(20 55 110)" />
+            <ellipse cx="90" cy="200" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-30 90 200)" />
+            <ellipse cx="80" cy="280" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(15 80 280)" />
+            <ellipse cx="60" cy="360" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-25 60 360)" />
+            <ellipse cx="40" cy="440" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(20 40 440)" />
+            <ellipse cx="45" cy="520" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-15 45 520)" />
+            <ellipse cx="75" cy="610" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(30 75 610)" />
+            <ellipse cx="80" cy="700" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-20 80 700)" />
+            <ellipse cx="60" cy="800" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(15 60 800)" />
+            <ellipse cx="40" cy="880" rx="6" ry="3.5" fill="#2D5016" opacity="0.75" transform="rotate(-30 40 880)" />
           </svg>
         </div>
 
         <div className="absolute top-0 bottom-0 right-[7%] w-56 pointer-events-none opacity-75 z-10 hidden lg:block">
-          <svg className="h-full w-full animate-vine-sway-reverse" viewBox="0 0 180 1000" fill="none" stroke="#2f7d24" strokeWidth="2">
+          <svg className="h-full w-full animate-vine-sway-reverse" viewBox="0 0 180 1000" fill="none" stroke="#1A3A0A" strokeWidth="2.5">
             <path d="M84,-20 C108,120 46,190 90,328 C132,462 69,560 98,704 C119,812 96,900 126,1020" />
             <path d="M144,80 C98,154 83,236 109,326 C129,398 157,472 120,576 C93,651 105,760 145,890" />
-            <path d="M118,202 C146,182 160,178 172,188 C158,204 138,211 118,202Z" fill="#275f1f" stroke="none" />
-            <path d="M76,254 C48,235 29,236 16,250 C35,265 58,267 76,254Z" fill="#2c6f22" stroke="none" />
-            <path d="M106,394 C137,382 155,388 166,405 C145,416 122,414 106,394Z" fill="#2d7a24" stroke="none" />
-            <path d="M89,486 C61,469 40,472 26,488 C45,504 69,503 89,486Z" fill="#286820" stroke="none" />
-            <path d="M124,646 C149,625 167,622 180,634 C164,653 143,661 124,646Z" fill="#2d7a24" stroke="none" />
-            <path d="M94,742 C67,720 46,719 29,734 C46,753 72,759 94,742Z" fill="#286820" stroke="none" />
-            <path d="M138,858 C159,837 176,831 192,840 C180,860 160,872 138,858Z" fill="#2f7d24" stroke="none" />
+            
+            {/* Right Vine 1 Leaves */}
+            <ellipse cx="95" cy="50" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(20 95 50)" />
+            <ellipse cx="75" cy="150" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-25 75 150)" />
+            <ellipse cx="80" cy="260" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(15 80 260)" />
+            <ellipse cx="100" cy="380" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-30 100 380)" />
+            <ellipse cx="100" cy="500" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(20 100 500)" />
+            <ellipse cx="85" cy="620" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-25 85 620)" />
+            <ellipse cx="105" cy="740" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(15 105 740)" />
+            <ellipse cx="110" cy="860" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-30 110 860)" />
+            <ellipse cx="120" cy="960" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(25 120 960)" />
+
+            {/* Right Vine 2 Leaves */}
+            <ellipse cx="125" cy="110" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-20 125 110)" />
+            <ellipse cx="90" cy="200" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(30 90 200)" />
+            <ellipse cx="100" cy="280" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-15 100 280)" />
+            <ellipse cx="120" cy="360" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(25 120 360)" />
+            <ellipse cx="140" cy="440" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-20 140 440)" />
+            <ellipse cx="135" cy="520" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(15 135 520)" />
+            <ellipse cx="105" cy="610" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-30 105 610)" />
+            <ellipse cx="100" cy="700" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(20 100 700)" />
+            <ellipse cx="120" cy="800" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(-15 120 800)" />
+            <ellipse cx="140" cy="880" rx="6" ry="3.5" fill="#1A3A0A" opacity="0.75" transform="rotate(30 140 880)" />
           </svg>
         </div>
 
@@ -609,74 +639,86 @@ export default function Home() {
               </TiltCard>
 
             </div>
-
-          </div>
-        </div>
-
-      </section>
-
-      {/* ================= ACHIEVEMENTS UNLOCKED SECTION (DASHED GOLD BADGES) ================= */}
-      <section className="bg-[#110c08] border-t border-white/5 py-16 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col gap-8">
-          <div className="flex flex-col gap-1">
-            <span className="text-orange-500 text-xs font-bold uppercase tracking-[0.25em]">Achievements Unlocked</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-6 justify-center">
-            {achievements.map((ach) => (
-              <div
-                key={ach.id}
-                onClick={() => playBeep(350, "triangle", 0.05)}
-                className="flex flex-col items-center text-center gap-3 cursor-pointer group"
-              >
-                {/* Glow & Medallion container */}
-                <div className="relative h-16 w-16">
-                  {/* Ambient Glow */}
-                  <div
-                    className="absolute -inset-2 rounded-full blur-lg opacity-60 transition-all duration-300 group-hover:-inset-4 group-hover:blur-xl pointer-events-none"
-                    style={{
-                      background: hexToRgba(ach.color, 0.15),
-                    }}
-                  />
-                  {/* Sharp Glow (Hover Only) */}
-                  <div
-                    className="absolute -inset-1 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"
-                    style={{
-                      background: ach.color,
-                    }}
-                  />
+          {/* ================= ACHIEVEMENTS UNLOCKED SECTION ================= */}
+          <div className="mt-16 flex flex-col gap-8">
+            <div className="flex flex-col gap-1">
+              <span className="text-[#a76a3b] text-xs font-bold uppercase tracking-[0.25em] select-none">
+                Achievements Unlocked
+              </span>
+            </div>
 
-                  {/* Badge medallion style */}
-                  <div
-                    className="relative h-full w-full rounded-full bg-[#151312] border flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
-                    style={{
-                      borderColor: `${ach.color}55`,
-                    }}
-                  >
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-x-4 gap-y-8 justify-center">
+              {achievements.map((ach) => (
+                <div
+                  key={ach.id}
+                  onClick={() => playBeep(350, "triangle", 0.05)}
+                  className="flex flex-col items-center text-center gap-3.5 cursor-pointer group"
+                >
+                  {/* Glowing badge container */}
+                  <div className="relative mb-2">
+                    {/* Outer glow background blur (animates on hover) */}
                     <div
-                      className="absolute inset-1 rounded-full border border-dashed"
-                      style={{ borderColor: `${ach.color}55` }}
+                      className="absolute -inset-2 rounded-full blur-lg transition-all duration-300 group-hover:-inset-4 group-hover:blur-xl pointer-events-none"
+                      style={{
+                        background: `rgba(${ach.color}, 0.18)`,
+                        opacity: 0.6,
+                      }}
                     />
+                    {/* Hover glowing ring border overlay (fades in on hover) */}
                     <div
-                      className="absolute bottom-[-7px] h-3 w-4 rounded-b-full opacity-60 transition-all duration-300 group-hover:scale-125"
-                      style={{ backgroundColor: ach.color }}
+                      className="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md pointer-events-none"
+                      style={{
+                        background: `rgb(${ach.color})`,
+                      }}
                     />
-                    <span
-                      className="text-[10px] font-black uppercase tracking-wider"
-                      style={{ color: ach.color }}
+                    {/* Outer Ring Circle */}
+                    <div
+                      className="relative w-14 h-14 rounded-full flex items-center justify-center border-2 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
+                      style={{
+                        borderColor: `rgba(${ach.color}, 0.4)`,
+                        background: `rgba(${ach.color}, 0.12)`,
+                      }}
                     >
-                      {ach.level}
-                    </span>
+                      {/* Inner Circle */}
+                      <div
+                        className="w-10 h-10 rounded-full bg-[#1e1c1a] border flex items-center justify-center"
+                        style={{
+                          borderColor: `rgba(${ach.color}, 0.4)`,
+                        }}
+                      >
+                        <span
+                          className={`font-black uppercase tracking-wider select-none leading-none ${
+                            ach.level.length > 3 ? "text-[8px] sm:text-[9px]" : "text-[11px] sm:text-xs"
+                          }`}
+                          style={{
+                            color: `rgb(${ach.color})`,
+                          }}
+                        >
+                          {ach.level}
+                        </span>
+                      </div>
+                    </div>
+                    {/* Bottom tab / ribbon */}
+                    <div
+                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-3.5 h-1.5 rounded-b-full transition-transform duration-300 group-hover:scale-125"
+                      style={{
+                        background: `rgba(${ach.color}, 0.4)`,
+                      }}
+                    />
                   </div>
+                  <span className="text-[11px] font-medium text-[#cfc0ba]/90 group-hover:text-white transition-colors leading-tight max-w-[125px] select-none">
+                    {ach.title}
+                  </span>
                 </div>
-                <span className="text-[10px] font-semibold text-white/60 group-hover:text-white transition-colors leading-tight max-w-[110px] group-hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]">
-                  {ach.title}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
+
       </section>
+
 
       {/* ================= EXPERIENCE PATH TIMELINE (SAND MAP THEME) ================= */}
       <TreasureMap />

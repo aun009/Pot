@@ -48,12 +48,12 @@ export const socialLinks = {
 // ACHIEVEMENTS
 // ----------------------------------------------------------
 export const achievements = [
-  { id: 1, title: "Camp K12 Hackathon",              level: "1st",      color: "#f5b301" },
-  { id: 2, title: "NASA Space Apps '19 (Global Nominee)", level: "Nominee", color: "#c37a3f" },
-  { id: 3, title: "SEEP 2.0 Entrepreneurship",       level: "2nd",      color: "#8793a3" },
-  { id: 4, title: "NASA Space Apps '18 (Bangalore)", level: "3rd",      color: "#b87333" },
-  { id: 5, title: "Google DSC BPHC Lead",            level: "Lead",     color: "#5f9b32" },
-  { id: 6, title: "Teen Turks Competition",           level: "Finalist", color: "#d28b4a" },
+  { id: 1, title: "Chess Competation",              level: "1st",      color: "255, 184, 0" },
+  { id: 2, title: "NASA Space Apps '19 [Global Nominee]", level: "Nominee", color: "255, 168, 102" },
+  { id: 3, title: "SEEP 2.0 Entrepreneurship Competition", level: "2nd",      color: "148, 163, 184" },
+  { id: 4, title: "NASA Space Apps '18 (Bangalore)", level: "3rd",      color: "205, 127, 50" },
+  { id: 5, title: "Google Developer Student Club BPHC", level: "Lead",     color: "74, 122, 46" },
+  { id: 6, title: "Teen Turks Entrepreneurship Competition", level: "Finalist", color: "255, 168, 102" },
 ];
 
 // ----------------------------------------------------------
@@ -61,18 +61,22 @@ export const achievements = [
 // ----------------------------------------------------------
 export const projects = [
   {
-    title: "Guildly",
+    title: "Unifix",
     tier: "I",
-    image: "/projects/guildly.png",
-    tech: ["Next.js", "TypeScript", "AI Agents", "Claude"],
-    liveUrl: "https://www.tryguildly.com/",
+    image: "/projects/unifix.png",
+    tech: ["React.js", "Javascript", "Linux", "Bash"],
+    liveUrl: "https://unifix-dusky.vercel.app/",
     shortDesc:
-      "Run a company of AI employees. A Slack-like platform where AI employees do the work and you make the calls — with full human-in-the-loop control and top-tier auditability. Currently building this. In beta with waitlist access.",
-    fullDesc: `Guildly is a platform for running a company staffed by AI employees, with full human-in-the-loop control and top-tier auditability. It lets a solo operator run a real company — the team keeps shipping even when you're not around.
+      "One-stop solution for Linux lab issues. A campus PaaS where students download a script and problems vanish — dependencies installed, databases configured, systems fixed in one shot.",
+    fullDesc: `UniFix is a lightweight Platform-as-a-Service for campus labs — built so students, TAs, and lab admins never waste another hour fighting broken environments.
 
-The system runs the agents, not the other way around: every task follows investigate → plan → ticket → branch → PR → review, with no improvisation or silent changes. Every change has a receipt — code traces back through tickets to PRDs to the initial conversation. Slack-style searchable memory indexes channels, threads, PRDs, and code reviews so decisions stay discoverable months later. And agent personalities and memories stay with the AI employees, so you can swap between Claude, Codex, or future models without losing institutional knowledge.
+It runs the fix, not the other way around: every common lab problem — missing dependencies, broken package installs, database misconfigurations, NFS mounts, permission errors — is pre-solved with a curated, ready-to-run Bash script. Students visit the portal, grab the right script, execute it, and move on. No stack traces. No admin tickets. No waiting.
 
-It works through Slack-like channels, threads, and @-mentions. ticket boards, PRDs requiring approval, git worktrees (one per ticket), and GitHub PRs, plus an autopilot mode with token usage tracking. Currently in beta with waitlist access.`,
+The system closes the loop for instructors too: a feedback pipeline captures issues in real time, persists them to a cloud database, and fires email notifications so admins know exactly what's breaking across the lab. Every script is versioned and searchable, so fixes stay discoverable across semesters.
+
+It works through a clean React portal with category-based navigation, a curated script library covering Python, Java, Docker, compilers, databases, storage, networking, and environment config — plus a feedback board and admin notification system. Currently open-source and actively maintained.
+
+`,
   },
   {
     title: "Citrana AI",
@@ -88,24 +92,27 @@ It works through Slack-like channels, threads, and @-mentions. ticket boards, PR
 Built with Python and FastAPI for the backend with React on the frontend, the platform features AI-driven market research, customer persona generation, competitor analysis, and social media monitoring. Citrana helps businesses make data-driven decisions faster with AI-powered insights.`,
   },
   {
-    title: "Rideshare BPHC",
+    title: "Remote Code Execution Engine",
     tier: "III",
-    image: "/projects/rideshare.png",
-    tech: ["Flutter", "TypeScript", "GraphQL"],
-    liveUrl:
-      "https://play.google.com/store/apps/details?id=com.crux_bphc.rideshare&hl=en_ZA",
+    image: "/projects/rce.png",
+    tech: ["Java", "Linux", "Docker"],
+    liveUrl: "https://github.com/aun009/Remote-Code-Execution",
     shortDesc:
-      "A carpooling app for the BITS Pilani Hyderabad campus that connects students sharing rides to airports, railway stations, and the city. Used by almost every student on campus.",
-    fullDesc: `Rideshare BPHC is a cross-platform carpooling application built for the BITS Pilani Hyderabad campus community. It connects students traveling to the same destinations, letting them share cab rides and split costs for trips to the airport, railway station, and the city.
+      "A secure, sandboxed code execution engine that runs untrusted code in isolated Docker containers — built from scratch to power online judges and coding platforms.",
+    fullDesc: `A production-grade Remote Code Execution (RCE) engine designed to safely run arbitrary user-submitted code at scale. Built to solve the hardest part of coding platforms: executing untrusted code without putting the host system at risk.
 
-Built with Flutter for the frontend to support both Android and iOS, and a GraphQL backend with TypeScript. The app features real-time ride posting, destination-based matching, and ride history tracking. Rideshare was built in collaboration with Crux, the coding club of BITS Pilani Hyderabad, and is used by almost every college student on campus.`,
+Each submission spins up an isolated Docker container with strict resource limits — CPU time, memory, and network access are all capped. The engine handles compilation, execution, stdout/stderr capture, and timeout enforcement, then tears down the container immediately after. Zero persistence, zero cross-contamination.
+
+Built in Java with a clean REST API surface, the engine supports multiple languages out of the box and is architected to be horizontally scalable. The containerization layer uses the Docker SDK directly for fine-grained control over sandbox parameters.
+
+Designed for real-world use cases: online judges, automated grading systems, and any platform that needs to run user code safely and reliably.`,
   },
   {
-    title: "Verana AI",
+    title: "AI Interviewer",
     tier: "IV",
-    image: "/projects/verana.png",
-    tech: ["Next.js", "Express", "TypeScript", "AI APIs"],
-    // liveUrl: "",  // uncomment and fill when live
+    image: "/projects/ai_interviewer.png",
+    tech: ["React.js", "Express", "TypeScript", "WebRTC", "OpenAI", "Gemini"],
+    liveUrl: "https://github.com/aun009/Ai-Interview",  // uncomment and fill when live
     shortDesc:
       "An AI-assisted candidate assessment platform that tests how well candidates can work with AI rather than relying on outdated evaluation methods.",
     fullDesc: `Verana AI is a next-generation candidate assessment platform that evaluates how effectively candidates leverage AI tools in their workflow. Rather than testing rote knowledge, it measures AI collaboration skills — the most valuable trait in modern software development.
@@ -122,26 +129,105 @@ export const sideQuests = [
     title: "Mute on Ads Extension",
     desc: "A Chrome extension that automatically mutes your tab when ads play during live sports streams, and unmutes when the match resumes.",
     tech: "JavaScript, Browser Extension",
+    // liveurl : ""
   },
   {
     title: "Merchant Mapping API",
     desc: "A transaction merchant mapping API that maps thousands of transactions quickly and accurately to their respective merchants. Ran a pilot with a major Indian fintech company.",
     tech: "Spring Boot, PostgreSQL, AWS",
+    liveurl : ""
   },
   {
     title: "Celebrity Face GANs",
     desc: "Explored latent space arithmetic in GANs to manipulate facial attributes, like adding glasses to a face. Also used CycleGANs to transform faces between genders.",
     tech: "Python, PyTorch, TensorFlow",
+    liveurl : ""
   },
   {
-    title: "AI Chess Bot",
-    desc: "A chess engine using alpha-beta pruning and depth-first search to play competitive games against human players.",
-    tech: "Python, C",
+    title: "Open Source Contribution",
+    desc: "I contributed to the cal.com, fixed the issue, but cant clear the explaination to the maintainers well",
+    tech: "Next.js, Swagger, Typescript",
+    liveurl : "https://github.com/calcom/cal.diy/issues/29564"
   },
   {
     title: "E-Commerce Website",
     desc: "A full-stack e-commerce platform with product catalog, cart management, order tracking, and payment integration.",
     tech: "React, Spring Boot, PostgreSQL",
+    liveurl : ""
+  },
+];
+
+// ----------------------------------------------------------
+// EXPERIENCE  (shown on the treasure-map timeline)
+// Each entry = one stop on the map. Add / remove freely.
+// Order: most-recent first (index 0 = current job)
+// ----------------------------------------------------------
+export const experiences = [
+  {
+    company: "Navi",
+    role: "SDE I — Backend",
+    period: "Jul 2025 — Present",
+    url: "https://navi.com",
+    description:
+      "Building scalable backend systems in Java and Kotlin for credit underwriting strategies driving millions in revenue. Contributed to the re-architecture of a high-scale Customer Device Service (~100K RPM), reducing infrastructure costs by over 50%, and built an end-to-end QA testing suite to strengthen underwriting reliability. Also supported migration of services from AWS to OCI while maintaining reliability and compliance, and improved alerting and monitoring to enhance operational visibility and stability.",
+    highlights: [
+      "Building scalable backend systems in Java & Kotlin for credit underwriting strategies driving millions in revenue",
+      "Led service migration from AWS to OCI, ensuring reliability and compliance",
+      "Improved alerting and monitoring systems for operational stability",
+    ],
+    tech: ["Java", "Kotlin", "Spring Boot", "PostgreSQL", "AWS", "OCI", "Kafka"],
+  },
+  {
+    company: "Scapia",
+    role: "Data Science & Backend Intern",
+    period: "May 2024 — Dec 2024",
+    url: "https://www.scapia.cards",
+    description:
+      "Developed a Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding. Built a Merchant Mapping Automation Tool that grew unique mappings from 800 to 32,500 while reducing maintenance by 90%. Designed the Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries.",
+    highlights: [
+      "Built Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding",
+      "Created Merchant Mapping Tool — grew unique mappings from 800 to 32,500, reducing maintenance by 90%",
+      "Designed Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries",
+    ],
+    tech: ["Java", "Spring Boot", "PostgreSQL", "AWS", "Python", "Data Pipelines"],
+  },
+  {
+    company: "Scapia",
+    role: "Engineering Intern",
+    period: "Jun 2023 — Jul 2023",
+    url: "https://www.scapia.cards",
+    description:
+      "Optimized PDF generation using Dart and Spring Boot, cutting latency by 90% — the service is now used daily for all booking and cancellation PDFs. Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config.",
+    highlights: [
+      "Optimized PDF generation with Dart & Spring Boot — 90% latency reduction, now used daily for all booking PDFs",
+      "Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config",
+    ],
+    tech: ["Dart", "Flutter", "Spring Boot", "Mixpanel", "Firebase Remote Config"],
+  },
+  {
+    company: "Scapia",
+    role: "Engineering Intern",
+    period: "Jul 2022 — Aug 2022",
+    url: "https://www.scapia.cards",
+    description:
+      "Contributed to the beta version of the Scapia app by developing initial screens and features in Flutter. Implemented app flavors for seamless switching between Production and Sandbox environments.",
+    highlights: [
+      "Developed initial screens and features for the Scapia beta app in Flutter",
+      "Implemented app flavors for seamless Production/Sandbox environment switching",
+    ],
+    tech: ["Dart", "Flutter", "Android"],
+  },
+  {
+    company: "Cisco",
+    role: "Student Intern",
+    period: "Jul 2019 — Jun 2020",
+    url: "https://cisco.com",
+    description:
+      "Selected as part of a 6-member team representing my school. Built a desktop application using Python and SQL for scheduling substitute teachers when regular staff were unavailable.",
+    highlights: [
+      "Built a Python & SQL desktop app for scheduling substitute teachers, selected as part of a 6-member school team",
+    ],
+    tech: ["Python", "SQL", "Desktop Apps"],
   },
 ];
 
@@ -173,7 +259,7 @@ export const contactCards = [
     title: "Email",
     desc: "Send a raven.",
     action: "MESSAGE →",
-    href: "mailto:arunmahajan@gmail.com", // update to your email
+    href: "mailto:arunmahajan9240@gmail.com", // update to your email
     borderClass: "hover:border-[#ff6b2c] focus-visible:border-[#ff6b2c]",
     actionClass: "bg-[#fff0e9] text-[#ff6b2c]",
     iconClass: "text-[#ff6b2c]",

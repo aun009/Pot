@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
+import { experiences } from "../data";
 
 // --- Types ---
 interface Experience {
@@ -27,70 +28,7 @@ interface MapStop {
   current?: boolean;
 }
 
-// --- Experiences Database ---
-const experiences: Experience[] = [
-  {
-    company: "Navi",
-    role: "SDE I — Backend",
-    period: "Jul 2025 — Present",
-    url: "https://navi.com",
-    description: "Building scalable backend systems in Java and Kotlin for credit underwriting strategies driving millions in revenue. Contributed to the re-architecture of a high-scale Customer Device Service (~100K RPM), reducing infrastructure costs by over 50%, and built an end-to-end QA testing suite to strengthen underwriting reliability. Also supported migration of services from AWS to OCI while maintaining reliability and compliance, and improved alerting and monitoring to enhance operational visibility and stability.",
-    highlights: [
-      "Building scalable backend systems in Java & Kotlin for credit underwriting strategies driving millions in revenue",
-      "Led service migration from AWS to OCI, ensuring reliability and compliance",
-      "Improved alerting and monitoring systems for operational stability"
-    ],
-    tech: ["Java", "Kotlin", "Spring Boot", "PostgreSQL", "AWS", "OCI", "Kafka"]
-  },
-  {
-    company: "Scapia",
-    role: "Data Science & Backend Intern",
-    period: "May 2024 — Dec 2024",
-    url: "https://www.scapia.cards",
-    description: "Developed a Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding. Built a Merchant Mapping Automation Tool that grew unique mappings from 800 to 32,500 while reducing maintenance by 90%. Designed the Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries.",
-    highlights: [
-      "Built Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding",
-      "Created Merchant Mapping Tool — grew unique mappings from 800 to 32,500, reducing maintenance by 90%",
-      "Designed Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries"
-    ],
-    tech: ["Java", "Spring Boot", "PostgreSQL", "AWS", "Python", "Data Pipelines"]
-  },
-  {
-    company: "Scapia",
-    role: "Engineering Intern",
-    period: "Jun 2023 — Jul 2023",
-    url: "https://www.scapia.cards",
-    description: "Optimized PDF generation using Dart and Spring Boot, cutting latency by 90% — the service is now used daily for all booking and cancellation PDFs. Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config.",
-    highlights: [
-      "Optimized PDF generation with Dart & Spring Boot — 90% latency reduction, now used daily for all booking PDFs",
-      "Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config"
-    ],
-    tech: ["Dart", "Flutter", "Spring Boot", "Mixpanel", "Firebase Remote Config"]
-  },
-  {
-    company: "Scapia",
-    role: "Engineering Intern",
-    period: "Jul 2022 — Aug 2022",
-    url: "https://www.scapia.cards",
-    description: "Contributed to the beta version of the Scapia app by developing initial screens and features in Flutter. Implemented app flavors for seamless switching between Production and Sandbox environments.",
-    highlights: [
-      "Developed initial screens and features for the Scapia beta app in Flutter",
-      "Implemented app flavors for seamless Production/Sandbox environment switching"
-    ],
-    tech: ["Dart", "Flutter", "Android"]
-  },
-  {
-    company: "Cisco",
-    role: "Student Intern",
-    period: "Jul 2019 — Jun 2020",
-    url: "https://cisco.com",
-    description: "Selected as part of a 6-member team representing my school. Built a desktop application using Python and SQL for scheduling substitute teachers when regular staff were unavailable.",
-    highlights: [
-      "Built a Python & SQL desktop app for scheduling substitute teachers, selected as part of a 6-member school team"
-    ],
-    tech: ["Python", "SQL", "Desktop Apps"]
-  }
-];
+// experiences are now imported from ../data
 
 // --- Map Positions & Configuration ---
 const H: MapStop[] = [
