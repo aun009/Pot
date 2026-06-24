@@ -33,7 +33,7 @@ interface MapStop {
 // --- Map Positions & Configuration ---
 const H: MapStop[] = [
   {
-    company: "Cisco",
+    company: "Data Structures & Algorithms",
     role: experiences[4].role,
     period: experiences[4].period,
     description: experiences[4].description,
@@ -41,10 +41,10 @@ const H: MapStop[] = [
     level: 16,
     x: 180,
     y: 1360,
-    tech: ["Python", "SQL"]
+    tech: ["CPP", "DSA"]
   },
   {
-    company: "Scapia",
+    company: "Backend Development",
     role: experiences[3].role,
     period: experiences[3].period,
     description: experiences[3].description,
@@ -52,10 +52,10 @@ const H: MapStop[] = [
     level: 18,
     x: 780,
     y: 1100,
-    tech: ["Flutter", "Dart"]
+    tech: ["Java", "Spring Boot", "MySQL", "REST API"]
   },
   {
-    company: "Scapia",
+    company: "Devops",
     role: experiences[2].role,
     period: experiences[2].period,
     description: experiences[2].description,
@@ -63,10 +63,10 @@ const H: MapStop[] = [
     level: 19,
     x: 220,
     y: 800,
-    tech: ["Flutter", "Dart", "Spring Boot"]
+    tech: ["Docker", "K8S", "AWS", "Linux", "CICD"]
   },
   {
-    company: "Scapia",
+    company: "Full Stack Developer",
     role: experiences[1].role,
     period: experiences[1].period,
     description: experiences[1].description,
@@ -74,10 +74,10 @@ const H: MapStop[] = [
     level: 20,
     x: 750,
     y: 500,
-    tech: ["Spring Boot", "Java", "Python", "PostgreSQL"]
+    tech: ["React.js", "Next.js", "PostgreSQL", "Node.js", "Spring Boot", "Devops"]
   },
   {
-    company: "Navi",
+    company: "Freelancer",
     role: experiences[0].role,
     period: experiences[0].period,
     description: experiences[0].description,
@@ -86,7 +86,7 @@ const H: MapStop[] = [
     x: 350,
     y: 230,
     current: true,
-    tech: ["Java", "Kotlin", "AWS", "PostgreSQL"]
+    tech: ["Full-Stack", "Backend", "Android", "Cloud", "DevOps"]
   }
 ];
 

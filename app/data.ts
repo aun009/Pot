@@ -79,17 +79,19 @@ It works through a clean React portal with category-based navigation, a curated 
 `,
   },
   {
-    title: "Citrana AI",
+    title: "Engifix",
     tier: "II",
-    image: "/projects/citrana.png",
+    image: "/projects/engifix.png",
     tech: ["Python", "FastAPI", "React", "AI APIs", "PostgreSQL"],
-    liveUrl: "https://citrana.in/",
-    demoUrl: "https://citrana.in/demo",
+    // liveUrl: "https://citrana.in/",
+    demoUrl: "https://x.com/MahajanArun_tw/status/2069718067689763151?s=20",
     shortDesc:
-      "An AI-powered market research platform that helps businesses understand their market potential through customer segmentation with AI personas, detailed competitor analysis, and social media insights.",
-    fullDesc: `Citrana AI is an AI-powered market research platform built for modern businesses. It connects AI-driven insights with real business decisions, helping teams identify market opportunities faster.
+      "A competitive programming companion app that aggregates upcoming coding contests from Codeforces, CodeChef, AtCoder, and LeetCode — all in one place, organized by platform and filtered for today and tomorrow.",
+    fullDesc: `EngiFix is an Android app built for competitive programmers who want to stay on top of upcoming contests without juggling multiple platforms. It pulls live contest data from the clist.by API and presents it in a clean, organized feed — grouped by platform and filtered to show what's happening today and tomorrow.
 
-Built with Python and FastAPI for the backend with React on the frontend, the platform features AI-driven market research, customer persona generation, competitor analysis, and social media monitoring. Citrana helps businesses make data-driven decisions faster with AI-powered insights.`,
+Built with Kotlin and Jetpack Compose, the app follows a clean MVVM architecture with Retrofit for networking, Dagger Hilt for dependency injection, and StateFlow for reactive UI updates. Contest cards display platform, name, start/end times, and a live countdown badge for ongoing contests.
+
+EngiFix removes the friction of contest tracking so you can focus on what matters — solving problems.`,
   },
   {
     title: "Remote Code Execution Engine",
@@ -137,12 +139,12 @@ export const sideQuests = [
     tech: "Spring Boot, PostgreSQL, AWS",
     liveurl : ""
   },
-  {
-    title: "Celebrity Face GANs",
-    desc: "Explored latent space arithmetic in GANs to manipulate facial attributes, like adding glasses to a face. Also used CycleGANs to transform faces between genders.",
-    tech: "Python, PyTorch, TensorFlow",
-    liveurl : ""
-  },
+  // {
+  //   title: "Celebrity Face GANs",
+  //   desc: "Explored latent space arithmetic in GANs to manipulate facial attributes, like adding glasses to a face. Also used CycleGANs to transform faces between genders.",
+  //   tech: "Python, PyTorch, TensorFlow",
+  //   liveurl : ""
+  // },
   {
     title: "Open Source Contribution",
     desc: "I contributed to the cal.com, fixed the issue, but cant clear the explaination to the maintainers well",
@@ -163,71 +165,78 @@ export const sideQuests = [
 // Order: most-recent first (index 0 = current job)
 // ----------------------------------------------------------
 export const experiences = [
+{
+  company: "Freelancing",
+  role: "Independent Software Consultant",
+  period: "Jul 2025 — Present",
+  url: "https://github.com/aun009",
+  description:
+    "Partnering with startups, students, and businesses to build high-quality software products, from concept to deployment, across web, mobile, backend, and cloud platforms.",
+  highlights: [
+    "Delivered full-stack applications with modern technologies and scalable architectures",
+    "Built secure backend systems, REST APIs, and database-driven solutions",
+    "Developed Android applications with Kotlin, Jetpack Compose, and Firebase",
+    "Automated deployments and infrastructure using Docker, Kubernetes, AWS, and CI/CD"
+  ],
+  tech: ["Full-Stack", "Backend", "Android", "Cloud", "DevOps"],
+},
+ {
+  company: "Full-Stack Development",
+  role: "Learner",
+  period: "May 2024 — Present",
+  url: "https://github.com/aun009",
+  description:
+    "Learning and building full-stack applications with modern frontend, backend, and cloud technologies.",
+  highlights: [
+    "Built end-to-end web applications",
+    "Developed REST APIs and database-driven systems",
+    "Worked with frontend, backend, and deployment workflows"
+  ],
+  tech: ["React.js", "Next.js", "PostgreSQL", "Node.js", "Spring Boot", "DevOps"],
+},
   {
-    company: "Navi",
-    role: "SDE I — Backend",
-    period: "Jul 2025 — Present",
-    url: "https://navi.com",
-    description:
-      "Building scalable backend systems in Java and Kotlin for credit underwriting strategies driving millions in revenue. Contributed to the re-architecture of a high-scale Customer Device Service (~100K RPM), reducing infrastructure costs by over 50%, and built an end-to-end QA testing suite to strengthen underwriting reliability. Also supported migration of services from AWS to OCI while maintaining reliability and compliance, and improved alerting and monitoring to enhance operational visibility and stability.",
-    highlights: [
-      "Building scalable backend systems in Java & Kotlin for credit underwriting strategies driving millions in revenue",
-      "Led service migration from AWS to OCI, ensuring reliability and compliance",
-      "Improved alerting and monitoring systems for operational stability",
-    ],
-    tech: ["Java", "Kotlin", "Spring Boot", "PostgreSQL", "AWS", "OCI", "Kafka"],
-  },
+company: "DevOps",
+role: "Learner",
+period: "Jun 2023 — Present",
+url: "https://aws.amazon.com",
+description:
+"Learning modern DevOps practices by building and deploying cloud-native applications using Docker, Kubernetes, AWS, Linux, and CI/CD pipelines. Focused on automation, container orchestration, infrastructure management, and scalable deployments.",
+highlights: [
+"Containerized applications using Docker and managed multi-service deployments",
+"Deployed and managed Kubernetes workloads with Helm, Ingress, and service networking",
+"Built CI/CD pipelines using GitHub Actions for automated build, test, and deployment workflows",
+"Gained hands-on experience with AWS services, Linux administration, and Infrastructure as Code"
+],
+tech: ["Docker", "Kubernetes", "AWS", "Linux", "CI/CD", "GitHub Actions"],
+},
+{
+  company: "Backend Development",
+  role: "Learner",
+  period: "Jul 2023 — Present",
+  url: "https://spring.io/projects/spring-boot",
+  description:
+    "Focused on backend development using Java, Spring Boot, and SQL. Built RESTful APIs, implemented database-driven applications, and learned core software engineering concepts including authentication, data persistence, and application architecture.",
+  highlights: [
+    "Developed REST APIs using Spring Boot and Spring Data JPA",
+    "Designed and optimized relational databases using MySQL and SQL",
+    "Implemented authentication, CRUD operations, and layered application architecture",
+    "Built backend projects following industry-standard development practices"
+  ],
+  tech: ["Java", "Spring Boot", "MySQL", "REST API"],
+},
   {
-    company: "Scapia",
-    role: "Data Science & Backend Intern",
-    period: "May 2024 — Dec 2024",
-    url: "https://www.scapia.cards",
+    company: "Data Structures & Algorithms",
+    role: "Learner",
+    period: "Jul 2023 — Present",
+    url: "https://codolio.com/profile/arun009",
     description:
-      "Developed a Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding. Built a Merchant Mapping Automation Tool that grew unique mappings from 800 to 32,500 while reducing maintenance by 90%. Designed the Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries.",
+      "Actively solving algorithmic and data structure problems across multiple competitive programming platforms. Focused on strengthening problem-solving, optimization techniques, and coding interview preparation.",
     highlights: [
-      "Built Credit Fraud Risk Analysis API in Spring Boot for real-time fraud scoring during onboarding",
-      "Created Merchant Mapping Tool — grew unique mappings from 800 to 32,500, reducing maintenance by 90%",
-      "Designed Smart Forex Experience with real-time currency limits, transaction analysis, and trip summaries",
+      "Solved 700+ DSA and competitive programming problems across LeetCode, Codeforces, CodeChef, and other platforms",
+      "Strengthened expertise in arrays, trees, graphs, dynamic programming, greedy algorithms, and advanced data structures",
+      "Participated in competitive programming contests and improved analytical problem-solving skills"
     ],
-    tech: ["Java", "Spring Boot", "PostgreSQL", "AWS", "Python", "Data Pipelines"],
-  },
-  {
-    company: "Scapia",
-    role: "Engineering Intern",
-    period: "Jun 2023 — Jul 2023",
-    url: "https://www.scapia.cards",
-    description:
-      "Optimized PDF generation using Dart and Spring Boot, cutting latency by 90% — the service is now used daily for all booking and cancellation PDFs. Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config.",
-    highlights: [
-      "Optimized PDF generation with Dart & Spring Boot — 90% latency reduction, now used daily for all booking PDFs",
-      "Built and optimized Flutter app flows with Mixpanel analytics and Firebase Remote Config",
-    ],
-    tech: ["Dart", "Flutter", "Spring Boot", "Mixpanel", "Firebase Remote Config"],
-  },
-  {
-    company: "Scapia",
-    role: "Engineering Intern",
-    period: "Jul 2022 — Aug 2022",
-    url: "https://www.scapia.cards",
-    description:
-      "Contributed to the beta version of the Scapia app by developing initial screens and features in Flutter. Implemented app flavors for seamless switching between Production and Sandbox environments.",
-    highlights: [
-      "Developed initial screens and features for the Scapia beta app in Flutter",
-      "Implemented app flavors for seamless Production/Sandbox environment switching",
-    ],
-    tech: ["Dart", "Flutter", "Android"],
-  },
-  {
-    company: "Cisco",
-    role: "Student Intern",
-    period: "Jul 2019 — Jun 2020",
-    url: "https://cisco.com",
-    description:
-      "Selected as part of a 6-member team representing my school. Built a desktop application using Python and SQL for scheduling substitute teachers when regular staff were unavailable.",
-    highlights: [
-      "Built a Python & SQL desktop app for scheduling substitute teachers, selected as part of a 6-member school team",
-    ],
-    tech: ["Python", "SQL", "Desktop Apps"],
+    tech: ["C++", "DSA","Competitive Programming"],
   },
 ];
 
